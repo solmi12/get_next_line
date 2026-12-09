@@ -5,13 +5,12 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2013/11/18 13:37:42 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/08 15:17:20 by msoulmi          ###   ########.fr       */
+/*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
+/*   Updated: 2026/12/09 16:43:18 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-
 
 void	created(t_list **list, int fd)
 {
@@ -42,7 +41,32 @@ char	*get_line(t_list *list)
 {
 	char	*line;
 	t_list	*node;
+	int		len;
+	int		i;
 
+	len = 0;
+	node = list;
+	while (node)
+	{
+		i = 0;
+		while (node->read_str[i] != '\n' && node->read_str[i] != '\0')
+			i++;
+		if (node->read_str[i] == '\n')
+		{
+			len = len + i + 1;
+			break;
+		}
+		len += strlen(node->read_str);
+		node = node->next;
+	}
+	line = malloc(len + 1);
+	line[len] = '\0';
+	strjoin(list, line);
+	return (line);
+}
+
+void	free_list(t_list **list)
+{
 	
 }
 
@@ -59,4 +83,23 @@ char	*get_next_line(int fd)
 	line = get_line(list);
 	free_list(&list);
 	return (line);
+}
+
+#include <fcntl.h>
+#include <stdlib.h>
+#include "get_next_line.h"
+
+int	main(void)
+{
+	int		fd;
+	char	*line;
+
+	fd = open("file.txt", O_RDONLY);
+	while ((line = get_next_line(fd)) != NULL)
+	{
+		printf("%s\n", line);
+		free(line);
+	}
+	close(fd);
+	return (0);
 }
