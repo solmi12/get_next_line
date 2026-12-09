@@ -5,12 +5,23 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2013/11/18 13:37:42 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/08 15:18:27 by msoulmi          ###   ########.fr       */
+/*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
+/*   Updated: 2026/12/09 15:59:25 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+
+size_t	ft_strlen(const char *s)
+{
+	size_t	i;
+
+	i = 0;
+	while (s[i] != '\0')
+		i++;
+	return (i);
+}
+
 
 int	found_new_line(char	*str)
 {
@@ -50,4 +61,38 @@ void	append(t_list **list, char *buf)
 	while(last_node->next)
 		last_node = last_node->next;
 	last_node->next = new_node;
+}
+
+void	ft_bzero(char *s, int n)
+{
+	size_t			i;
+	unsigned char	*p;
+
+	p = (unsigned char *)s;
+	i = 0;
+	while (i < n)
+	{
+		p[i] = 0;
+		i++;
+	}
+}
+
+
+void	strjoin(t_list *list, char *line)
+{
+	int	i;
+	int j;
+
+	i = 0;
+	while (list)
+	{
+		j = 0;
+		while (line[i] != '\0' && list->read_str[j] != '\0')
+		{
+			line[i] = list->read_str[j];
+			j++;
+			i++;
+		}
+		list = list->next;
+	}
 }
