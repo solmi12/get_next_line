@@ -6,7 +6,7 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/11 23:41:33 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/12 00:19:41 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,29 @@ void	create(t_list **list, int fd)
 		if (found_new_line(buf))
 			return;
 	}
+}
+
+static char	*get_rest(char *str)
+{
+	char	*rest;
+	int		i;
+	int		j;
+
+	i = 0;
+	while (str[i] && str[i] != '\n')
+		i++;
+	if (str[i] == '\n')
+		i++;
+	if (!str[i])
+		return (NULL);
+	rest = malloc(BUFFER_SIZE + 1);
+	if (!rest)
+		return (NULL);
+	j = 0;
+	while (str[i])
+		rest[j++] = str[i++];
+	rest[j] = '\0';
+	return (rest);
 }
 
 char	*get_line(t_list *list)
@@ -89,19 +112,20 @@ char	*get_next_line(int fd)
 	return (line);
 }
 
-#include <fcntl.h>
-#include <stdlib.h>
-#include "get_next_line.h"
+
+
 
 int	main(void)
 {
 	int		fd;
 	char	*line;
 
-	fd = open("file.txt", O_RDONLY);
+	fd = open("test.txt", O_RDONLY);
+	line = get_next_line(fd);
+	printf("%s", line);
 	while ((line = get_next_line(fd)) != NULL)
 	{
-		printf("%s\n", line);
+		printf("%s", line);
 		free(line);
 	}
 	close(fd);

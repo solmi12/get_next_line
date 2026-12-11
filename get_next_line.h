@@ -6,7 +6,7 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2013/11/18 13:37:42 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/04 12:49:52 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/12 00:03:37 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,8 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-
+# include <stdio.h>
+# include <fcntl.h>
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
 # endif
@@ -28,9 +29,12 @@ typedef struct s_list
 }   t_list;
 
 char	*get_next_line(int fd);
-size_t	ft_strlen(const char *s);
-char	*ft_strchr(const char *s, int c);
-char	*ft_strjoin(char *s1, char *s2);
-char	*ft_substr(char const *s, unsigned int start, size_t len);
+void	free_list(t_list **list);
+char	*get_line(t_list *list);
+void	create(t_list **list, int fd);
+int	line_len(t_list *list);
+void	copy_line(t_list *list, char *line, int len);
+void	append(t_list **list, char *buf);
+int	found_new_line(char	*str);
 
 #endif
