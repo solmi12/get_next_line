@@ -6,13 +6,13 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/09 16:43:18 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/11 23:41:33 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-void	created(t_list **list, int fd)
+void	create(t_list **list, int fd)
 {
 	char	*buf;
 	int		nbr_char;
@@ -40,34 +40,38 @@ void	created(t_list **list, int fd)
 char	*get_line(t_list *list)
 {
 	char	*line;
-	t_list	*node;
 	int		len;
-	int		i;
 
 	len = 0;
-	node = list;
-	while (node)
-	{
-		i = 0;
-		while (node->read_str[i] != '\n' && node->read_str[i] != '\0')
-			i++;
-		if (node->read_str[i] == '\n')
-		{
-			len = len + i + 1;
-			break;
-		}
-		len += strlen(node->read_str);
-		node = node->next;
-	}
+
+	len = line_len(list);
 	line = malloc(len + 1);
+	if (!line)
+		return (NULL);
 	line[len] = '\0';
-	strjoin(list, line);
+	copy_line(list, line, len); 
 	return (line);
 }
 
 void	free_list(t_list **list)
 {
-	
+	t_list	*last;
+	t_list	*next;
+	char	*rest;
+
+	last = *list;
+	while (last->next)
+		last = last->next;
+	rest = get_rest(last->read_str);
+	while (*list)
+	{
+		next = (*list)->next;
+		free((*list)->read_str);
+		free(*list);
+		*list = next;
+	}
+	if (rest)
+		append(list, rest);
 }
 
 char	*get_next_line(int fd)
@@ -77,7 +81,7 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	created(&list, fd);
+	create(&list, fd);
 	if (list == NULL)
 		return (NULL);
 	line = get_line(list);

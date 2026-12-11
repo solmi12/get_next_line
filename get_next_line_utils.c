@@ -6,22 +6,11 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/09 15:59:25 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/11 23:53:00 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-
-size_t	ft_strlen(const char *s)
-{
-	size_t	i;
-
-	i = 0;
-	while (s[i] != '\0')
-		i++;
-	return (i);
-}
-
 
 int	found_new_line(char	*str)
 {
@@ -61,38 +50,38 @@ void	append(t_list **list, char *buf)
 	while(last_node->next)
 		last_node = last_node->next;
 	last_node->next = new_node;
-}
+}	
 
-void	ft_bzero(char *s, int n)
-{
-	size_t			i;
-	unsigned char	*p;
-
-	p = (unsigned char *)s;
-	i = 0;
-	while (i < n)
-	{
-		p[i] = 0;
-		i++;
-	}
-}
-
-
-void	strjoin(t_list *list, char *line)
+void	copy_line(t_list *list, char *line, int len)
 {
 	int	i;
 	int j;
 
 	i = 0;
-	while (list)
+	while (list && i < len)
 	{
 		j = 0;
-		while (line[i] != '\0' && list->read_str[j] != '\0')
-		{
-			line[i] = list->read_str[j];
-			j++;
-			i++;
-		}
+		while (list->read_str[j] != '\0' && i < len)
+			line[i++] = list->read_str[j++];
 		list = list->next;
 	}
+}
+
+int	line_len(t_list *list)
+{
+	int	len;
+	int	i;
+
+	len = 0;
+	while(list)
+	{
+		i = 0;
+		while (list->read_str[i] && list->read_str[i] != '\n')
+			i++;
+		len += i;
+		if (list->read_str[i] == '\n')
+			return (len + 1);
+		list = list->next;
+	}
+	return (len);
 }
