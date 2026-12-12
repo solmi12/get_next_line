@@ -6,7 +6,7 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/12 00:19:41 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/12 16:51:40 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,22 +18,22 @@ void	create(t_list **list, int fd)
 	int		nbr_char;
 
 	if (*list && found_new_line((*list)->read_str))
-		return;
+		return ;
 	while (1)
 	{
 		buf = malloc(BUFFER_SIZE + 1);
 		if (!buf)
-			return;
+			return ;
 		nbr_char = read(fd, buf, BUFFER_SIZE);
 		if (nbr_char <= 0)
 		{
 			free(buf);
-			return;
+			return ;
 		}
 		buf[nbr_char] = '\0';
 		append(list, buf);
 		if (found_new_line(buf))
-			return;
+			return ;
 	}
 }
 
@@ -66,13 +66,12 @@ char	*get_line(t_list *list)
 	int		len;
 
 	len = 0;
-
 	len = line_len(list);
 	line = malloc(len + 1);
 	if (!line)
 		return (NULL);
 	line[len] = '\0';
-	copy_line(list, line, len); 
+	copy_line (list, line, len);
 	return (line);
 }
 
@@ -100,7 +99,7 @@ void	free_list(t_list **list)
 char	*get_next_line(int fd)
 {
 	static t_list	*list;
-	char		*line;
+	char			*line;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
@@ -112,22 +111,17 @@ char	*get_next_line(int fd)
 	return (line);
 }
 
+//int	main(void)
+//{
+//	int		fd;
+//	char	*line;
 
-
-
-int	main(void)
-{
-	int		fd;
-	char	*line;
-
-	fd = open("test.txt", O_RDONLY);
-	line = get_next_line(fd);
-	printf("%s", line);
-	while ((line = get_next_line(fd)) != NULL)
-	{
-		printf("%s", line);
-		free(line);
-	}
-	close(fd);
-	return (0);
-}
+//	fd = open("file.txt", O_RDONLY);
+//	while ((line = get_next_line(fd)) != NULL)
+//	{
+//		printf("%s", line);
+//		free(line);
+//	}
+//	close(fd);
+//	return (0);
+//}
