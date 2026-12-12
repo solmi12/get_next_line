@@ -6,7 +6,7 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/12 00:22:30 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/12 13:56:39 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	found_new_line(char	*str)
 {
 	int	i;
-	
+
 	i = 0;
 	if (!str)
 		return (0);
@@ -44,18 +44,18 @@ void	append(t_list **list, char *buf)
 	if (*list == NULL)
 	{
 		*list = new_node;
-		return;
+		return ;
 	}
-	last_node = *list; 
-	while(last_node->next)
+	last_node = *list;
+	while (last_node->next)
 		last_node = last_node->next;
 	last_node->next = new_node;
-}	
+}
 
 void	copy_line(t_list *list, char *line, int len)
 {
 	int	i;
-	int j;
+	int	j;
 
 	i = 0;
 	while (list && i < len)
@@ -73,7 +73,7 @@ int	line_len(t_list *list)
 	int	i;
 
 	len = 0;
-	while(list)
+	while (list)
 	{
 		i = 0;
 		while (list->read_str[i] && list->read_str[i] != '\n')
