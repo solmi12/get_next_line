@@ -17,7 +17,7 @@ The mandatory implementation consists of:
 - `get_next_line.h` — the function and helper declarations, plus the default
   `BUFFER_SIZE`.
 
-This implementation uses one static buffer and supports reading one file
+This implementation uses one static linked list and supports reading one file
 descriptor at a time.
 
 ## Instructions
@@ -31,7 +31,7 @@ cc -Wall -Wextra -Werror -D BUFFER_SIZE=n \
 ```
 
 `BUFFER_SIZE` controls how many bytes are requested in each `read` call. The
-header defines a default value of `1`, so the `-D BUFFER_SIZE=n` option can be
+header defines a default value of `10`, so the `-D BUFFER_SIZE=n` option can be
 omitted if desired. The subject requires the implementation to work with
 different positive buffer sizes.
 
@@ -61,24 +61,37 @@ must be freed by the caller.
 
 ## Algorithm and design choices
 
-The function keeps unread bytes between calls in a static character buffer.
-When called, it first uses any saved bytes, then calls `read` in chunks of
-`BUFFER_SIZE` bytes until it finds a newline or reaches EOF. The chunks are
-appended to a dynamically allocated line buffer. Reading stops once a complete
-line is available rather than reading the whole input in advance.
+The function keeps its state in one static pointer to a linked list
+(`static t_list *list`). Each node holds one chunk of data returned by `read`.
 
-If a read chunk contains bytes after the first newline, those bytes are saved
-for the next call. Before returning a line, the implementation truncates the
-temporary buffer immediately after the newline, so the returned string contains
-only one line. At EOF, any remaining bytes are returned as the final line; if
-there are no remaining bytes, the function returns `NULL`.
+Each call works in three steps:
 
-This approach combines a fixed-size read buffer with a dynamically sized
-line buffer: the read buffer bounds each system call, while the line buffer
-can grow to hold lines longer than `BUFFER_SIZE`. The static saved buffer
-preserves data that was read ahead beyond a newline. Since it is a single
-buffer rather than per-file-descriptor state, interleaved reads from multiple
-descriptors are outside the scope of this mandatory implementation.
+1. **Read (`create`)**: if the leftover node from the previous call already
+   contains a `\n`, nothing is read. Otherwise, `read` is called in chunks of
+   `BUFFER_SIZE` bytes. Each chunk is stored in a new node at the end of the
+   list, and reading stops as soon as the newest chunk contains a `\n` or
+   `read` returns 0 (end of file).
+2. **Build the line (`get_line`)**: `line_len` counts the characters from the
+   first node up to and including the first `\n` (or to the end of the list).
+   The line is allocated once with that size, and `copy_line` copies the
+   characters into it.
+3. **Clean up (`free_list`)**: the text after the `\n` in the last node is
+   copied into a new buffer (`get_rest`). All old nodes are freed, and the
+   leftover, if any, becomes the only node of the new list. If nothing is
+   left, the list becomes `NULL`.
+
+**Why a linked list?** Each chunk is copied only once, when the final line is
+built. A single growing string would need a new allocation and a full copy of
+everything read so far at every `read`, which becomes slow for long lines and
+small buffer sizes (for example `BUFFER_SIZE=1`).
+
+**Why a static variable?** `read` usually reads past the end of a line. The
+extra bytes cannot be given back to the file descriptor, so they are kept in
+the static list until the next call. Without `static`, the pointer would be
+destroyed at the end of each call and the leftover would be lost.
+
+Since there is only one list, interleaved reads from multiple file
+descriptors are not supported (that is the bonus part).
 
 ## Resources
 
@@ -89,8 +102,5 @@ descriptors are outside the scope of this mandatory implementation.
 
 ### AI usage
 
-GitHub Copilot in VS Code was used to compare the implementation with the
-subject, discuss edge cases, and help draft and revise this README. The
-implementation was reviewed and tested in the project workspace. AI was used
-as an aid, not as a substitute for understanding or being able to explain the
-code. For small tipps CS50 was also used.
+AI was used to explain concepts (static variables,
+file descriptors and `read`)and  to review my code and point out bugs. It was also used to help write this README. I reviewed, tested and can explain all of the code.

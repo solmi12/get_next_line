@@ -6,7 +6,7 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/12 16:51:40 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/13 12:42:52 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,17 +111,17 @@ char	*get_next_line(int fd)
 	return (line);
 }
 
-//int	main(void)
-//{
-//	int		fd;
-//	char	*line;
+// int	main(void)
+// {
+// 	int		fd;
+// 	char	*line;
 
-//	fd = open("file.txt", O_RDONLY);
-//	while ((line = get_next_line(fd)) != NULL)
-//	{
-//		printf("%s", line);
-//		free(line);
-//	}
-//	close(fd);
-//	return (0);
-//}
+// 	fd = open("test.txt", O_RDONLY);
+// 	while ((line = get_next_line(fd)) != NULL)
+// 	{
+// 		printf("%s", line);
+// 		free(line);
+// 	}
+// 	close(fd);
+// 	return (0);
+// }
