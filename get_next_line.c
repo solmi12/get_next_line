@@ -6,7 +6,7 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/13 12:42:52 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/23 14:22:51 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ void	create(t_list **list, int fd)
 		if (nbr_char <= 0)
 		{
 			free(buf);
+			if (nbr_char < 0)
+				free_list(list);
 			return ;
 		}
 		buf[nbr_char] = '\0';
@@ -60,7 +62,7 @@ static char	*get_rest(char *str)
 	return (rest);
 }
 
-char	*get_line(t_list *list)
+char	*get(t_list *list)
 {
 	char	*line;
 	int		len;
@@ -106,7 +108,7 @@ char	*get_next_line(int fd)
 	create(&list, fd);
 	if (list == NULL)
 		return (NULL);
-	line = get_line(list);
+	line = get(list);
 	free_list(&list);
 	return (line);
 }
@@ -117,11 +119,13 @@ char	*get_next_line(int fd)
 // 	char	*line;
 
 // 	fd = open("test.txt", O_RDONLY);
-// 	while ((line = get_next_line(fd)) != NULL)
-// 	{
-// 		printf("%s", line);
-// 		free(line);
-// 	}
+//	line = get_next_line(fd);
+//	printf("[%s]", line);
+// 	//while ((line = get_next_line(fd)) != NULL)
+// 	//{
+// 	//	printf("%s", line);
+// 	//	free(line);
+// 	//}
 // 	close(fd);
 // 	return (0);
 // }
