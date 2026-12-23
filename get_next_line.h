@@ -6,7 +6,7 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/12 16:48:15 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/23 14:18:42 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define GET_NEXT_LINE_H
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 10
+#  define BUFFER_SIZE 42
 # endif
 
 # include <stdlib.h>
@@ -31,7 +31,7 @@ typedef struct s_list
 
 char	*get_next_line(int fd);
 void	free_list(t_list **list);
-char	*get_line(t_list *list);
+char	*get(t_list *list);
 void	create(t_list **list, int fd);
 int		line_len(t_list *list);
 void	copy_line(t_list *list, char *line, int len);
